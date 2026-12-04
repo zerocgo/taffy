@@ -1,17 +1,32 @@
 package taffy
 
+// MeasureFuncFn adapts a plain Go function to MeasureFunc.
+type MeasureFuncFn func(nodeID uint64, knownWidth, knownHeight *float32, availableWidth, availableHeight AvailableSpace) Size
+
+// Measure implements MeasureFunc.
+func (f MeasureFuncFn) Measure(nodeID uint64, knownWidth, knownHeight *float32, availableWidth, availableHeight AvailableSpace) Size {
+	return f(nodeID, knownWidth, knownHeight, availableWidth, availableHeight)
+}
+
 // DefaultStyle returns a Style initialized with CSS/Taffy defaults so callers
 // can override only the properties they need.
 func DefaultStyle() Style {
 	zero := LenPx(0)
 	zeroRect := UniformRect(zero)
 	return Style{
-		Display:        DisplayFlex{},
-		Position:       PositionRelative{},
-		FlexDirection:  FlexDirectionRow{},
-		FlexWrap:       FlexWrapNoWrap{},
-		AlignItems:     AlignItemsNormal{},
-		JustifyContent: JustifyContentNormal{},
+		Display:        DisplayFlex,
+		BoxSizing:      BoxSizingBorderBox,
+		OverflowX:      OverflowVisible,
+		OverflowY:      OverflowVisible,
+		ScrollbarWidth: 0,
+		Position:       PositionRelative,
+		Inset:          AutoInsetRect(),
+		FlexDirection:  FlexDirectionRow,
+		FlexWrap:       FlexWrapNoWrap,
+		AlignItems:     AlignItemsNormal,
+		AlignSelf:      AlignItemsNormal,
+		AlignContent:   JustifyContentNormal,
+		JustifyContent: JustifyContentNormal,
 		FlexGrow:       0,
 		FlexShrink:     1,
 		FlexBasis:      Auto(),
@@ -26,6 +41,7 @@ func DefaultStyle() Style {
 		Padding:        zeroRect,
 		Margin:         zeroRect,
 		Border:         zeroRect,
+		GridAutoFlow:   GridAutoFlowRow,
 	}
 }
 
@@ -62,4 +78,24 @@ func UniformRect(v LengthPercentage) Rect {
 		Top:    v,
 		Bottom: v,
 	}
+}
+
+// AutoInsetRect returns an InsetRect with all four edges set to Auto.
+func AutoInsetRect() InsetRect {
+	return UniformInsetRect(Auto())
+}
+
+// UniformInsetRect returns an InsetRect with all four edges set to v.
+func UniformInsetRect(v Dimension) InsetRect {
+	return InsetRect{
+		Left:   v,
+		Right:  v,
+		Top:    v,
+		Bottom: v,
+	}
+}
+
+// AspectRatio returns a pointer to ratio for Style.AspectRatio.
+func AspectRatio(ratio float32) *float32 {
+	return &ratio
 }
