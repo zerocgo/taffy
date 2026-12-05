@@ -5,7 +5,7 @@
 
 Zero-`cgo` Go bindings for [`taffy`](https://github.com/DioxusLabs/taffy) powered by [`scarf`](https://github.com/ekesti/scarf).
 
-Computes CSS Flexbox, Grid, and Block UI layouts — including Go-side custom leaf measurement callbacks for text wrapping and intrinsic media sizing — with `CGO_ENABLED=0` across 64-bit `linux`, `darwin`, and `windows` (`amd64` and `arm64`).
+Computes CSS Flexbox, Grid, and Block UI layouts, including Go-side custom leaf measurement callbacks for text wrapping and intrinsic media sizing, with `CGO_ENABLED=0` across 64-bit `linux`, `darwin`, and `windows` (`amd64` and `arm64`).
 
 #### Usage
 
