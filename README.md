@@ -89,6 +89,16 @@ if err := tree.ComputeLayoutWithMeasure(
 - **Positioning & Box Model**: `Position: taffy.PositionAbsolute` with `Inset: taffy.InsetRect{...}`, `BoxSizing` (`taffy.BoxSizingBorderBox` / `taffy.BoxSizingContentBox`), `OverflowX` / `OverflowY`, `ScrollbarWidth`, `AspectRatio: taffy.AspectRatio(16.0 / 9.0)`, `AlignSelf`, and `AlignContent`.
 - **Batch Mutations**: `NewLeaves([]taffy.Style)` and `SetStyles([]taffy.NodeStyleUpdate)` reduce FFI round-trips for large UI trees.
 
+#### Benchmarks
+
+Measured on Linux `amd64` (Ryzen 7 PRO 8840HS, Go 1.27.3 `CGO_ENABLED=0`, release `cdylib` with `lto = "fat"`, reproducible via `just bench`):
+
+| Workload | Time/op | Go Heap Allocs |
+| --- | ---: | ---: |
+| 100-node flexbox tree (`ComputeLayout` + `LayoutsInto`) | `5.23 µs` | `4 B` (`1 alloc`) |
+| 500-node flexbox tree (`ComputeLayout` + `LayoutsInto`) | `28.7 µs` | `4 B` (`1 alloc`) |
+| 100-node readback (`LayoutsInto`) | `1.22 µs` | `0 B` (`0 allocs`) |
+
 ### License
 
 [MIT](LICENSE). Made by [Ray](https://github.com/so1ve) & [Ekesti Labs](https://github.com/ekesti) with ♥️
